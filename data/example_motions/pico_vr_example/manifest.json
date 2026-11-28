@@ -1,0 +1,9 @@
+{
+  "source": "pico_vr_example",
+  "key": "pico_vr_example",
+  "fps": 50,
+  "frames": 1986,
+  "trim_start_s": 5.0,
+  "robot_file": "motion_lib/robot/pico_vr_example.pkl",
+  "smpl_file": "motion_lib/smpl/pico_vr_example.pkl"
+}

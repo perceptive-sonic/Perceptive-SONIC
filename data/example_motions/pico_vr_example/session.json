@@ -1,0 +1,8 @@
+{
+  "host": "localhost",
+  "port": 5556,
+  "topic": "pose",
+  "packets": 2232,
+  "frames_added": 2236,
+  "fps": 50.0
+}

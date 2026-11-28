@@ -1,0 +1,162 @@
+Perceptive SONIC
+
+This product includes software and data developed by third parties. The
+notices below are provided in addition to the full license texts kept next to
+the components they cover. The original Perceptive SONIC implementation
+(tasks, training and playback scripts, and tests) is licensed under the
+Apache License, Version 2.0. See LICENSE.
+
+This repository is multi-licensed. Directory-level terms:
+
+  source/unitree_rl_lab/                              Apache 2.0, built on BSD 3-Clause Isaac Lab
+  rsl_rl/                                             BSD 3-Clause
+  deploy/                                             Apache 2.0 source, NVIDIA Open Model License weights
+  source/unitree_rl_lab/unitree_rl_lab/retarget/      MIT, plus BSD 3-Clause Unitree assets
+  .../assets/robots/sonic_g1_nodex.urdf               NVIDIA License (GRAIL asset), see section 5
+
+
+================================================================================
+1. Isaac Lab - BSD 3-Clause License
+================================================================================
+
+source/unitree_rl_lab/ is derived from unitree_rl_lab, which builds on Isaac
+Lab (https://github.com/isaac-sim/IsaacLab). The Isaac Lab release this
+repository targets is v2.3.2.
+
+Copyright (c) 2022-2025, The Isaac Lab Project Developers
+(https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
+All rights reserved.
+
+SPDX-License-Identifier: BSD-3-Clause
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors
+   may be used to endorse or promote products derived from this software
+   without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+================================================================================
+2. unitree_rl_lab - Apache License 2.0
+================================================================================
+
+The package in source/unitree_rl_lab/ (version 0.2.1) is derived from
+unitree_rl_lab (https://github.com/unitreerobotics/unitree_rl_lab), which
+declares the Apache License 2.0 in its pyproject.toml.
+
+Copyright Unitree Robotics.
+
+
+================================================================================
+3. RSL-RL - BSD 3-Clause License
+================================================================================
+
+rsl_rl/ contains RSL-RL together with the Perceptive SONIC Teacher and Student
+extensions.
+
+Copyright (c) 2025, ETH Zurich
+Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES
+All rights reserved.
+
+Licensed under the BSD 3-Clause License. The full text is kept in
+rsl_rl/LICENSE. License texts of third-party dependencies are kept in
+rsl_rl/licenses/dependencies/.
+
+rsl_rl/rsl_rl/modules/sonic/ is derived from the SONIC policy modules in
+GEAR-SONIC (gear_sonic/trl/modules/ in
+https://github.com/NVlabs/GR00T-WholeBodyControl), which is dual-licensed as
+described in section 4.
+
+
+================================================================================
+4. GEAR-SONIC deployment code and model weights
+================================================================================
+
+deploy/ is derived from GEAR-SONIC in NVlabs/GR00T-WholeBodyControl
+(https://github.com/NVlabs/GR00T-WholeBodyControl).
+
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+The directory is dual-licensed: source code under the Apache License 2.0 and
+model weights under the NVIDIA Open Model License. Both texts are kept in
+deploy/LICENSE.
+
+GEAR-SONIC's own README states that parts of its code are derived from
+Beyond Mimic (https://github.com/HybridRobotics/whole_body_tracking), which is
+distributed under the MIT License, and from Isaac Lab (section 1).
+
+
+================================================================================
+5. GRAIL robot description (bundled asset)
+================================================================================
+
+source/unitree_rl_lab/unitree_rl_lab/assets/robots/sonic_g1_nodex.urdf is taken
+from GRAIL (https://github.com/NVlabs/GRAIL).
+
+GRAIL is distributed under the NVIDIA License (SPDX-License-Identifier:
+NOASSERTION), which includes non-commercial use restrictions. The upstream
+LICENSE file carries the exact terms. This asset is redistributed here as a
+third-party component and is not covered by the Apache License 2.0 that applies
+to the original Perceptive SONIC implementation.
+
+
+================================================================================
+6. AMASS retargeting components
+================================================================================
+
+source/unitree_rl_lab/unitree_rl_lab/retarget/ is adapted from ScaleRetarget in
+zengweishuai/ScaleBFM at commit abd6f17, which declares the MIT license in its
+pyproject.toml.
+
+Copyright Weishuai Zeng
+
+The inverse kinematic retargeter is adapted from GMR
+(https://github.com/YanjieZe/GMR), MIT License.
+
+Copyright 2025 YanjieZe
+
+The license texts are kept in that directory as LICENSE, together with the
+per-file attribution recorded in THIRD_PARTY_NOTICES.md.
+
+assets/unitree_g1/ contains Unitree Robotics material under the BSD 3-Clause
+License, kept in assets/unitree_g1/LICENSE:
+
+Copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD.
+("Unitree Robotics"). All rights reserved.
+
+utils/kinematic_model/torch_utils.py carries its original NVIDIA BSD 3-Clause
+notice.
+
+
+================================================================================
+7. Motion datasets and example data
+================================================================================
+
+The training database is not redistributed with this repository. BONES-SEED,
+MotionDecode and AMASS (with the SMPL-X body model) are obtained separately
+from their providers and remain subject to each provider's access and
+redistribution terms; see docs/DATABASE.md.
+
+The Perceptive SONIC project recorded the PICO example. The capture and its
+paired G1 and SMPL motion files are licensed under Creative Commons
+Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). See
+data/example_motions/pico_vr_example/LICENSE.

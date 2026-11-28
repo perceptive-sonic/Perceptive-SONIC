@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the Perceptive SONIC paper."
+title: "Perceptive SONIC: Terrain-Aware Residual Adaptation of a Frozen Behavior Foundation Model"
+type: software
+authors:
+  - family-names: Zhuang
+    given-names: Zikun
+  - family-names: Lin
+    given-names: Zhiyun
+version: 0.1.0
+license: Apache-2.0

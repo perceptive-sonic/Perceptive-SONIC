@@ -1,0 +1,24 @@
+{
+  "path": "pico_vr_example.npz",
+  "num_frames": 1986,
+  "fps": 50.0,
+  "duration_sec": 39.72,
+  "wall_duration_sec": 82.60928606987,
+  "protocol_version": 3,
+  "smpl_joints_shape": [
+    2236,
+    24,
+    3
+  ],
+  "smpl_pose_shape": [
+    2236,
+    21,
+    3
+  ],
+  "optional_fields": [
+    "body_quat_w"
+  ],
+  "source": "pico_zmq_pose",
+  "trim_start_s": 5.0,
+  "original_num_frames": 2236
+}

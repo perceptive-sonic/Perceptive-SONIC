@@ -1,0 +1,47 @@
+# Local environments and editor state
+.venv/
+.env
+.agents/
+.cursor/
+.ruff_cache/
+.tmux_tmp/
+.vscode/
+.qoder/
+.vendor/
+*-agent-transcripts/
+ref_papers/
+.DS_Store
+
+# Python caches and build outputs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Local regression tests retained when switching from main.
+/tests/*
+!/tests/test_release_*.py
+
+# Generated experiments and source datasets
+/logs/
+/data/*
+!/data/example_motions/
+/.cache/
+/artifacts/
+/outputs/
+/docs/figures/
+**/videos/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+**/wandb/
+**/.neptune/
+*.tmp
+
+# Model checkpoints downloaded from Hugging Face
+/policy/teacher/privilege_teacher.pt
+/policy/student/depth_student.pt

@@ -1,0 +1,250 @@
+seed: 42
+device: cuda:0
+num_steps_per_env: 24
+max_iterations: 30000
+empirical_normalization: false
+obs_groups: {}
+clip_actions: null
+save_interval: 500
+experiment_name: student/g1_perceptive_sonic_student_postrack_dagger_e_actor_l_tok10_temporal
+run_name: postrack_dagger_r0_d2cv9_proprioq_pathprog050_tok10temporal_actorl_m28500_env4096_motion4096_30k_dist2_g0g1
+logger: tensorboard
+neptune_project: isaaclab
+wandb_project: isaaclab
+resume: false
+load_run: .*
+load_checkpoint: model_.*.pt
+class_name: PerceptiveSonicStudentDistillRunner
+policy:
+  class_name: PerceptiveSonicStudentPolicy
+  init_noise_std: 0.0
+  noise_std_type: scalar
+  state_dependent_std: false
+  actor_obs_normalization: {}
+  critic_obs_normalization: {}
+  actor_hidden_dims:
+  - 256
+  - 256
+  critic_hidden_dims:
+  - 256
+  - 256
+  - 256
+  activation: elu
+  freeze_sonic: true
+  residual_scale: 1.0
+  residual_mode: delta_a
+  architecture: intent
+  token_grid:
+  - 4
+  - 4
+  cnn_strides:
+  - 2
+  - 2
+  attn_heads: 4
+  perceptive_dim: 64
+  adaptor_hidden_dims:
+  - 2048
+  - 1024
+  - 1024
+  query_fusion_mode: branch_mlp
+  query_hidden_dims: null
+  sequence_center_index: -1
+  proprio_term_dims:
+  - 3
+  - 29
+  - 29
+  - 29
+  - 3
+  num_joint_actions: 29
+  intent_use_motion_ref: true
+  depth_shape:
+  - 18
+  - 32
+  depth_in_channels: 10
+  depth_use_full_sequence: true
+  # Ten depth frames are stacked as CNN input channels in this checkpoint.
+  depth_temporal_attention: false
+  perceptive_obs_groups:
+    actor_obs: policy
+    depth: perception
+    proprio_seq: proprio_seq
+    motion_ref: motion_ref
+  motion_ref_names:
+  - command_multi_future_nonflat
+  - motion_anchor_ori_b_mf_nonflat
+  motion_ref_dims:
+    smpl_root_ori_b_multi_future: !!python/tuple
+    - 10
+    - 6
+    joint_pos_multi_future_wrist_for_smpl: !!python/tuple
+    - 10
+    - 6
+    command_multi_future_nonflat: !!python/tuple
+    - 10
+    - 58
+    smpl_joints_multi_future_local_nonflat: !!python/tuple
+    - 10
+    - 72
+    motion_anchor_ori_b_mf_nonflat: !!python/tuple
+    - 10
+    - 6
+    encoder_index: !!python/tuple
+    - 10
+    - 2
+  sonic_module_cfg:
+    num_future_frames: 10
+    proprioception_features:
+    - actor_obs
+    encoder_sample_probs:
+      g1: 1.0
+      smpl: 0.0
+    num_fsq_levels: 32
+    fsq_level_list: 32
+    max_num_tokens: 2
+    quantizer:
+      _target_: vector_quantize_pytorch.FSQ
+    encoders:
+      g1:
+        inputs:
+        - command_multi_future_nonflat
+        - motion_anchor_ori_b_mf_nonflat
+        params:
+          _target_: rsl_rl.modules.sonic.base_module.BaseModule
+          input_dim: null
+          output_dim: null
+          num_input_temporal_dims: 10
+          num_output_temporal_dims: 2
+          module_config_dict:
+            layer_config:
+              type: MLP
+              hidden_dims:
+              - 2048
+              - 1024
+              - 512
+              - 512
+              activation: SiLU
+      smpl:
+        inputs:
+        - smpl_joints_multi_future_local_nonflat
+        - smpl_root_ori_b_multi_future
+        - joint_pos_multi_future_wrist_for_smpl
+        params:
+          _target_: rsl_rl.modules.sonic.base_module.BaseModule
+          input_dim: null
+          output_dim: null
+          num_input_temporal_dims: 10
+          num_output_temporal_dims: 2
+          module_config_dict:
+            layer_config:
+              type: MLP
+              hidden_dims:
+              - 2048
+              - 1024
+              - 512
+              - 512
+              activation: SiLU
+    decoders:
+      g1_dyn:
+        inputs:
+        - token_flattened
+        - proprioception
+        outputs:
+        - action
+        has_temporal_dim: false
+        params:
+          _target_: rsl_rl.modules.sonic.base_module.BaseModule
+          input_dim: null
+          output_dim: null
+          num_input_temporal_dims: null
+          num_output_temporal_dims: null
+          module_config_dict:
+            layer_config:
+              type: MLP
+              hidden_dims:
+              - 2048
+              - 2048
+              - 1024
+              - 1024
+              - 512
+              - 512
+              activation: SiLU
+      g1_kin:
+        inputs:
+        - token
+        outputs:
+        - command_multi_future_nonflat
+        - motion_anchor_ori_b_mf_nonflat
+        has_temporal_dim: true
+        params:
+          _target_: rsl_rl.modules.sonic.base_module.BaseModule
+          input_dim: null
+          output_dim: null
+          num_input_temporal_dims: 2
+          num_output_temporal_dims: 10
+          module_config_dict:
+            layer_config:
+              type: MLP
+              hidden_dims:
+              - 2048
+              - 1024
+              - 512
+              - 512
+              activation: SiLU
+  sonic_ckpt_version: sonic_release
+  sonic_checkpoint: ${GEAR_SONIC_ROOT}/models/gear_sonic_official/sonic_release/last.pt
+  teacher_checkpoint: ''
+  adaptor_embed_dim: 256
+  cross_attn_query: proprio_only
+  trunk_input: h_ctx_a_proprio
+algorithm:
+  class_name: PerceptiveSonicStudentBC
+  num_learning_epochs: 1
+  num_mini_batches: 4
+  learning_rate: 0.0005
+  schedule: fixed
+  gamma: 0.99
+  lam: 0.95
+  entropy_coef: 0.0
+  desired_kl: 0.01
+  max_grad_norm: 1.0
+  value_loss_coef: 0.0
+  use_clipped_value_loss: true
+  clip_param: 0.2
+  normalize_advantage_per_mini_batch: false
+  rnd_cfg: null
+  symmetry_cfg: null
+  loss_type: huber
+  huber_delta: 1.0
+  token_loss_coef: 0.5
+  token_loss_type: huber
+  ctx_loss_coef: 0.0
+  ctx_loss_type: huber
+  query_loss_coef: 0.0
+  query_loss_type: huber
+motion_resample_interval: 250
+collection_mode: student
+teacher_run_dir: policy/teacher
+teacher_checkpoint: policy/teacher/privilege_teacher.pt
+teacher_policy: null
+rollout_filter:
+  enabled: true
+  stall_max_s: 1.0
+  stall_speed_eps: 0.05
+  stall_ref_speed_min: 0.15
+  max_lag_m: 1.5
+  max_lat_m: 0.6
+  drop_hard_terminate: false
+  drop_stall_tail: false
+  drop_lag_tail: false
+  drop_lat_tail: false
+  hard_lookback_s: 0.0
+  moderate_lag_m: 0.75
+  moderate_lat_m: 0.3
+enforce_teacher_rollout: false
+ratio_teacher_rollout: 0.0
+dagger_beta_start: 0.0
+dagger_beta_end: 0.0
+dagger_beta_decay_iters: 1
+dagger_schedule_start_iter: -1
+dagger_replay:
+  enabled: false

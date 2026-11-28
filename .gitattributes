@@ -1,0 +1,5 @@
+* text=auto
+*.sh text eol=LF
+*.pt -filter -diff -merge -text
+*.onnx -filter -diff -merge -text
+*.data -filter -diff -merge -text

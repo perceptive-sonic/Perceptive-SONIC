@@ -1,0 +1,392 @@
+seed: 42
+device: cuda:0
+num_steps_per_env: 24
+max_iterations: 15000
+empirical_normalization: false
+obs_groups: {}
+clip_actions: null
+save_interval: 500
+experiment_name: g1_perceptive_sonic_teacher_delta_a_intent
+run_name: postrack_d2cv9_r0_footq_square_nohp_flatid03_oldnet_pathprog050_baselinee_sweptclr_w2_hotresume22249_15k_actorscale2048_1024_1024_env8192_motion4096_dist2_g0g1
+logger: tensorboard
+neptune_project: isaaclab
+wandb_project: isaaclab
+resume: true
+load_run: 2026-10-07_01-12-21_postrack_d2cv9_r0_footq_square_nohp_flatid03_oldnet_pathprog050_actorscale2048_1024_1024_env8192_motion4096_30k_scratch_dist2_g2g3
+load_checkpoint: model_22249.pt
+class_name: PerceptiveSonicTeacherOnPolicyRunner
+policy:
+  class_name: PerceptiveSonicTeacherActorCritic
+  init_noise_std:
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  noise_std_type: scalar
+  state_dependent_std: false
+  actor_obs_normalization: {}
+  critic_obs_normalization: {}
+  actor_hidden_dims:
+  - 256
+  - 256
+  critic_hidden_dims:
+  - 256
+  - 256
+  - 256
+  activation: elu
+  train_action_std: true
+  residual_mode: delta_a
+  residual_scale: 1.0
+  delta_a_joint_group: all
+  delta_a_active_joint_names:
+  - left_hip_pitch_joint
+  - right_hip_pitch_joint
+  - waist_yaw_joint
+  - left_hip_roll_joint
+  - right_hip_roll_joint
+  - waist_roll_joint
+  - left_hip_yaw_joint
+  - right_hip_yaw_joint
+  - waist_pitch_joint
+  - left_knee_joint
+  - right_knee_joint
+  - left_shoulder_pitch_joint
+  - right_shoulder_pitch_joint
+  - left_ankle_pitch_joint
+  - right_ankle_pitch_joint
+  - left_shoulder_roll_joint
+  - right_shoulder_roll_joint
+  - left_ankle_roll_joint
+  - right_ankle_roll_joint
+  - left_shoulder_yaw_joint
+  - right_shoulder_yaw_joint
+  - left_elbow_joint
+  - right_elbow_joint
+  - left_wrist_roll_joint
+  - right_wrist_roll_joint
+  - left_wrist_pitch_joint
+  - right_wrist_pitch_joint
+  - left_wrist_yaw_joint
+  - right_wrist_yaw_joint
+  min_noise_std:
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  - 0.001
+  max_noise_std:
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  architecture: intent
+  token_grid:
+  - 4
+  - 4
+  attn_heads: 4
+  intent_use_terrain_tokens: true
+  resume_std_reset: false
+  resume_std_reset_threshold: 0.14
+  resume_noise_std: 0.08
+  freeze_sonic: true
+  perceptive_dim: 64
+  encoder_hidden_dims:
+  - 256
+  - 256
+  adaptor_hidden_dims:
+  - 2048
+  - 1024
+  - 1024
+  adaptor_embed_dim: 256
+  enable_foot_patch_recon: false
+  foot_patch_recon_hidden_dim: 128
+  foot_patch_dim: 72
+  intent_hidden_dims: null
+  control_hidden_dims: null
+  query_fusion_mode: branch_mlp
+  query_hidden_dims: null
+  cross_attn_query: foot_xy_dual
+  trunk_input: h_ctx_a_proprio
+  a_sonic_history_length: 1
+  enable_foothold_critic: true
+  enable_safety_critic: true
+  sequence_center_index: -1
+  proprio_term_dims:
+  - 3
+  - 29
+  - 29
+  - 29
+  - 3
+  num_joint_actions: 29
+  perceptive_obs_groups:
+    actor_obs: policy
+    height_map: teacher_perception
+    proprio_seq: proprio_seq
+    motion_ref: motion_ref
+    foot_xy_scanner: foot_xy_scanner
+  motion_ref_names:
+  - command_multi_future_nonflat
+  - motion_anchor_ori_b_mf_nonflat
+  motion_ref_dims:
+    smpl_joints_multi_future_local_nonflat: !!python/tuple
+    - 10
+    - 72
+    motion_anchor_ori_b_mf_nonflat: !!python/tuple
+    - 10
+    - 6
+    command_multi_future_nonflat: !!python/tuple
+    - 10
+    - 58
+    smpl_root_ori_b_multi_future: !!python/tuple
+    - 10
+    - 6
+    joint_pos_multi_future_wrist_for_smpl: !!python/tuple
+    - 10
+    - 6
+    encoder_index: !!python/tuple
+    - 10
+    - 2
+  sonic_module_cfg:
+    num_future_frames: 10
+    proprioception_features:
+    - actor_obs
+    encoder_sample_probs:
+      g1: 1.0
+      smpl: 0.0
+    num_fsq_levels: 32
+    fsq_level_list: 32
+    max_num_tokens: 2
+    quantizer:
+      _target_: vector_quantize_pytorch.FSQ
+    encoders:
+      g1:
+        inputs:
+        - command_multi_future_nonflat
+        - motion_anchor_ori_b_mf_nonflat
+        params:
+          _target_: rsl_rl.modules.sonic.base_module.BaseModule
+          input_dim: null
+          output_dim: null
+          num_input_temporal_dims: 10
+          num_output_temporal_dims: 2
+          module_config_dict:
+            layer_config:
+              type: MLP
+              hidden_dims:
+              - 2048
+              - 1024
+              - 512
+              - 512
+              activation: SiLU
+      smpl:
+        inputs:
+        - smpl_joints_multi_future_local_nonflat
+        - smpl_root_ori_b_multi_future
+        - joint_pos_multi_future_wrist_for_smpl
+        params:
+          _target_: rsl_rl.modules.sonic.base_module.BaseModule
+          input_dim: null
+          output_dim: null
+          num_input_temporal_dims: 10
+          num_output_temporal_dims: 2
+          module_config_dict:
+            layer_config:
+              type: MLP
+              hidden_dims:
+              - 2048
+              - 1024
+              - 512
+              - 512
+              activation: SiLU
+    decoders:
+      g1_dyn:
+        inputs:
+        - token_flattened
+        - proprioception
+        outputs:
+        - action
+        has_temporal_dim: false
+        params:
+          _target_: rsl_rl.modules.sonic.base_module.BaseModule
+          input_dim: null
+          output_dim: null
+          num_input_temporal_dims: null
+          num_output_temporal_dims: null
+          module_config_dict:
+            layer_config:
+              type: MLP
+              hidden_dims:
+              - 2048
+              - 2048
+              - 1024
+              - 1024
+              - 512
+              - 512
+              activation: SiLU
+      g1_kin:
+        inputs:
+        - token
+        outputs:
+        - command_multi_future_nonflat
+        - motion_anchor_ori_b_mf_nonflat
+        has_temporal_dim: true
+        params:
+          _target_: rsl_rl.modules.sonic.base_module.BaseModule
+          input_dim: null
+          output_dim: null
+          num_input_temporal_dims: 2
+          num_output_temporal_dims: 10
+          module_config_dict:
+            layer_config:
+              type: MLP
+              hidden_dims:
+              - 2048
+              - 1024
+              - 512
+              - 512
+              activation: SiLU
+  sonic_ckpt_version: sonic_release
+  sonic_checkpoint: ${GEAR_SONIC_ROOT}/models/gear_sonic_official/sonic_release/last.pt
+algorithm:
+  class_name: PerceptiveSonicTeacherGroupedGAEPPO
+  num_learning_epochs: 5
+  num_mini_batches: 4
+  learning_rate: 0.0001
+  schedule: adaptive
+  gamma: 0.99
+  lam: 0.95
+  entropy_coef: 0.0015
+  desired_kl: 0.01
+  max_grad_norm: 1.0
+  value_loss_coef: 1.0
+  use_clipped_value_loss: true
+  clip_param: 0.2
+  normalize_advantage_per_mini_batch: false
+  rnd_cfg: null
+  symmetry_cfg: null
+  critic_learning_rate: 0.001
+  adaptive_lr_min: 1.0e-05
+  adaptive_lr_max: 0.0002
+  residual_magnitude_coef: 0.0
+  residual_velocity_coef: 0.0
+  residual_acceleration_coef: 0.0
+  foot_patch_recon_coef: 0.0
+  flat_identity_coef: 0.03
+  upper_waist_residual_magnitude_coef: 0.01
+  gradient_diag_interval: 50
+  flat_local_flat_dh: 0.05
+  flat_local_hard_dh: 0.2
+  flat_local_crop_x_back: 0.15
+  flat_local_crop_x_front: 0.45
+  flat_local_crop_y_half_width: 0.25
+  flat_height_var_threshold: 0.0001
+  flat_identity_gate_mode: variance
+  foothold_reward_terms:
+  - track_sonic_anchor_pos_xy
+  - track_sonic_anchor_rel_z
+  - track_sonic_anchor_lin_vel_xy
+  - track_sonic_anchor_ori
+  - track_sonic_upper_pos
+  - track_sonic_upper_ori
+  - track_sonic_upper_lin_vel
+  - track_sonic_upper_ang_vel
+  - track_sonic_lower_pos
+  - track_sonic_lower_ori
+  - track_sonic_lower_lin_vel
+  - track_sonic_lower_ang_vel
+  - action_rate_l2
+  - residual_rate_low_ref_vel_xy
+  - anti_shake_ang_vel
+  - feet_acc
+  safety_reward_terms:
+  - illegal_out_of_window
+  - contact_duration_shortfall
+  - extra_contact_rising_edge
+  - foot_slip
+  - foot_stumble
+  - unsupported_touchdown
+  - undesired_contacts
+  - joint_limit
+  - is_terminated
+  - foot_swept_clearance_gaussian
+  group_names:
+  - task
+  - style
+  - physics
+  balance_group_advantages: false
+motion_resample_interval: 250
+resume_load_optimizer: true

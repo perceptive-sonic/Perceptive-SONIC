@@ -1,0 +1,18 @@
+{
+  "format_version": 1,
+  "storage": "hugging_face",
+  "artifacts": [
+    {
+      "role": "teacher",
+      "path": "teacher/privilege_teacher.pt",
+      "bytes": 177463355,
+      "sha256": "632542c9569cec1b4dec4d81c5aa0b95339673e20b4fbdb45b281a00e0f8c0de"
+    },
+    {
+      "role": "student",
+      "path": "student/depth_student.pt",
+      "bytes": 164323831,
+      "sha256": "20059fafbc3e88f20fdc435a8a4cffaf0e0916ef943a303d694ed5a6bec34e75"
+    }
+  ]
+}
