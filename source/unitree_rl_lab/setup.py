@@ -25,6 +25,7 @@ setup(
     package_data={
         "unitree_rl_lab": [
             "assets/robots/*.urdf",
+            "assets/robots/LICENSE.GRAIL",
             "retarget/LICENSE",
             "retarget/THIRD_PARTY_NOTICES.md",
             "retarget/assets/unitree_g1/*.xml",

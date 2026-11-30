@@ -1,5 +1,12 @@
 # Perceptive SONIC
 
+[![Isaac Lab v2.3.2](https://img.shields.io/badge/Isaac%20Lab-v2.3.2-76B900?style=flat-square)](https://github.com/isaac-sim/IsaacLab/tree/v2.3.2)
+[![Isaac Sim 5.1](https://img.shields.io/badge/Isaac%20Sim-5.1-2E7D32?style=flat-square)](https://docs.nvidia.com/isaacsim/5.1.0/)
+[![Code license Apache 2.0](https://img.shields.io/badge/Code%20license-Apache%202.0-2563EB?style=flat-square)](LICENSE)
+[![Models on Hugging Face](https://img.shields.io/badge/Models-Hugging%20Face-F9AB00?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/kkZhuang/Perceptive-SONIC)
+
+[Project website](https://perceptive-sonic.github.io/) · [Paper](#paper) · [Models](#download-released-models) · [Data guide](docs/DATABASE.md)
+
 [English](README.md) | [简体中文](README_zh.md)
 
 Perceptive SONIC adapts a frozen whole-body SONIC motion tracker to uneven terrain with a joint-action residual. The privileged Teacher policy reads a local height scan and queries terrain from the perspective of each foot. The Depth Student policy learns the Teacher policy's residual-action mean and spatial tokens through online DAgger. The motion reference remains independent of the terrain.
@@ -87,7 +94,7 @@ Selected deployment recordings show indoor traversal, planner-guided stairs, and
 
 The implementation was checked with the native GEAR-SONIC package at GR00T-WholeBodyControl commit `7f15131`.
 
-Official SONIC uses a G1 URDF with fixed dexterous-hand links while controlling 29 joints. This project provides the [no-dex G1 URDF](source/unitree_rl_lab/unitree_rl_lab/assets/robots/sonic_g1_nodex.urdf) from the [GRAIL repository](https://github.com/NVlabs/GRAIL) for the Teacher policy and Depth Student policy; the bundled URDF remains under GRAIL's NVIDIA License, which includes non-commercial use restrictions (see [NOTICE](NOTICE)). Users who need the hand-equipped model can use [SONIC's original `main.urdf`](https://github.com/NVlabs/GR00T-WholeBodyControl/blob/main/gear_sonic/data/assets/robot_description/urdf/g1/main.urdf). The external SONIC weights and source motion datasets are not redistributed here.
+Official SONIC uses a G1 URDF with fixed dexterous-hand links while controlling 29 joints. This project provides the [no-dex G1 URDF](source/unitree_rl_lab/unitree_rl_lab/assets/robots/sonic_g1_nodex.urdf) from the [GRAIL repository](https://github.com/NVlabs/GRAIL) for the Teacher policy and Depth Student policy; the bundled URDF remains under GRAIL's NVIDIA License, which includes non-commercial use restrictions (see the [bundled GRAIL license](source/unitree_rl_lab/unitree_rl_lab/assets/robots/LICENSE.GRAIL)). Users who need the hand-equipped model can use [SONIC's original `main.urdf`](https://github.com/NVlabs/GR00T-WholeBodyControl/blob/main/gear_sonic/data/assets/robot_description/urdf/g1/main.urdf). The external SONIC weights and source motion datasets are not redistributed here.
 
 ## Data preparation and filtering
 
@@ -273,13 +280,13 @@ This repository is multi-licensed; see [NOTICE](NOTICE) for the complete attribu
 - `rsl_rl/`: BSD 3-Clause (ETH Zurich, NVIDIA); see [`rsl_rl/LICENSE`](rsl_rl/LICENSE)
 - `deploy/`: Apache 2.0 for source code and the NVIDIA Open Model License for model weights; see [`deploy/LICENSE`](deploy/LICENSE)
 - `source/unitree_rl_lab/unitree_rl_lab/retarget/`: MIT (ScaleRetarget, GMR) and BSD 3-Clause Unitree assets; see [THIRD_PARTY_NOTICES.md](source/unitree_rl_lab/unitree_rl_lab/retarget/THIRD_PARTY_NOTICES.md)
-- `source/unitree_rl_lab/unitree_rl_lab/assets/robots/sonic_g1_nodex.urdf`: robot description taken from [GRAIL](https://github.com/NVlabs/GRAIL), distributed under the NVIDIA License (includes non-commercial use restrictions); see [NOTICE](NOTICE)
+- `source/unitree_rl_lab/unitree_rl_lab/assets/robots/sonic_g1_nodex.urdf`: robot description taken from [GRAIL](https://github.com/NVlabs/GRAIL), distributed under the NVIDIA License (includes non-commercial use restrictions); see the [bundled GRAIL license](source/unitree_rl_lab/unitree_rl_lab/assets/robots/LICENSE.GRAIL)
 
 External models and datasets follow their own terms; see [Database preparation](docs/DATABASE.md).
 
 ## Project Team & Contributions
 
-**Zikun Zhuang** releases Perceptive SONIC in a personal capacity and led the core algorithm design, implementation, and experimental validation. **Malin Wang** proposed the research direction and overall system architecture.
+**Zikun Zhuang** led the core algorithm design, implementation, and experimental validation. **Malin Wang** proposed the research direction and overall system architecture.
 
 ### Core Contributors
 
@@ -296,6 +303,10 @@ External models and datasets follow their own terms; see [Database preparation](
   - Proposed the original research topic and overall research direction.
   - Designed the high-level system architecture.
   - Provided research supervision and technical guidance.
+
+## Paper
+
+The paper is under review at arXiv. The arXiv link will be added when the preprint is public. See [CITATION.cff](CITATION.cff) for citation metadata.
 
 ## Acknowledgments
 

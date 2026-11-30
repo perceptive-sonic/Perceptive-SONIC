@@ -1,5 +1,12 @@
 # Perceptive SONIC
 
+[![Isaac Lab v2.3.2](https://img.shields.io/badge/Isaac%20Lab-v2.3.2-76B900?style=flat-square)](https://github.com/isaac-sim/IsaacLab/tree/v2.3.2)
+[![Isaac Sim 5.1](https://img.shields.io/badge/Isaac%20Sim-5.1-2E7D32?style=flat-square)](https://docs.nvidia.com/isaacsim/5.1.0/)
+[![Code license Apache 2.0](https://img.shields.io/badge/Code%20license-Apache%202.0-2563EB?style=flat-square)](LICENSE)
+[![Models on Hugging Face](https://img.shields.io/badge/Models-Hugging%20Face-F9AB00?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/kkZhuang/Perceptive-SONIC)
+
+[项目网站](https://perceptive-sonic.github.io/) · [论文](#论文) · [模型](#下载发布模型) · [数据指南](docs/DATABASE.md)
+
 [English](README.md) | [简体中文](README_zh.md)
 
 Perceptive SONIC 在冻结的 SONIC 全身动作跟踪器上叠加关节动作残差，让机器人能够应对复杂地形。Teacher policy 读取局部高程图，并分别从左右脚的位置查询地形；Depth Student policy 则通过在线 DAgger，从深度图学习 Teacher policy 的残差动作均值和空间特征。输入的运动参考不需要随地形修改。
@@ -85,7 +92,7 @@ hf download kkZhuang/Perceptive-SONIC \
 - [GEAR-SONIC](https://github.com/NVlabs/GR00T-WholeBodyControl) 源码，以及 [NVIDIA 模型仓库](https://huggingface.co/nvidia/GEAR-SONIC)中的原始 `sonic_release` 权重。
 - 三个公开动作数据源；获取和转换方法见[数据库配置](docs/DATABASE.md)。
 
-代码已在 GEAR-SONIC 提交 `7f15131` 上验证。SONIC 官方的 G1 URDF 带有固定的灵巧手链路；这里为 Teacher policy 和 Depth Student policy 提供 [GRAIL](https://github.com/NVlabs/GRAIL) 使用的[无灵巧手版本](source/unitree_rl_lab/unitree_rl_lab/assets/robots/sonic_g1_nodex.urdf)，该文件仍遵循 GRAIL 的 NVIDIA License（含非商用限制），见 [NOTICE](NOTICE)。如需带灵巧手的模型，可使用 [SONIC 原始 URDF](https://github.com/NVlabs/GR00T-WholeBodyControl/blob/main/gear_sonic/data/assets/robot_description/urdf/g1/main.urdf)。SONIC 权重和原始动作数据集需从各自来源获取。
+代码已在 GEAR-SONIC 提交 `7f15131` 上验证。SONIC 官方的 G1 URDF 带有固定的灵巧手链路；这里为 Teacher policy 和 Depth Student policy 提供 [GRAIL](https://github.com/NVlabs/GRAIL) 使用的[无灵巧手版本](source/unitree_rl_lab/unitree_rl_lab/assets/robots/sonic_g1_nodex.urdf)，该文件仍遵循 [GRAIL 的 NVIDIA License](source/unitree_rl_lab/unitree_rl_lab/assets/robots/LICENSE.GRAIL)（含非商用限制）。如需带灵巧手的模型，可使用 [SONIC 原始 URDF](https://github.com/NVlabs/GR00T-WholeBodyControl/blob/main/gear_sonic/data/assets/robot_description/urdf/g1/main.urdf)。SONIC 权重和原始动作数据集需从各自来源获取。
 
 ## 数据准备与筛选
 
@@ -269,13 +276,13 @@ python scripts/perceptive_sonic/record_videos.py --policy student --motion-sourc
 - `rsl_rl/`：BSD 3-Clause（ETH Zurich、NVIDIA），见 [`rsl_rl/LICENSE`](rsl_rl/LICENSE)
 - `deploy/`：源码 Apache 2.0，模型权重 NVIDIA Open Model License，见 [`deploy/LICENSE`](deploy/LICENSE)
 - `source/unitree_rl_lab/unitree_rl_lab/retarget/`：MIT（ScaleRetarget、GMR）与 BSD 3-Clause 的 Unitree 资产，见 [THIRD_PARTY_NOTICES.md](source/unitree_rl_lab/unitree_rl_lab/retarget/THIRD_PARTY_NOTICES.md)
-- `source/unitree_rl_lab/unitree_rl_lab/assets/robots/sonic_g1_nodex.urdf`：机器人描述文件取自 [GRAIL](https://github.com/NVlabs/GRAIL)，按 NVIDIA License 分发（含非商用限制），见 [NOTICE](NOTICE)
+- `source/unitree_rl_lab/unitree_rl_lab/assets/robots/sonic_g1_nodex.urdf`：机器人描述文件取自 [GRAIL](https://github.com/NVlabs/GRAIL)，按 [GRAIL 的 NVIDIA License](source/unitree_rl_lab/unitree_rl_lab/assets/robots/LICENSE.GRAIL) 分发（含非商用限制）
 
 外部模型与数据集遵循各自的条款，见[数据库准备](docs/DATABASE.md)。
 
 ## 项目团队与贡献
 
-Perceptive SONIC 由 **Zikun Zhuang** 以个人名义发布。核心算法设计、实现和实验验证由 **Zikun Zhuang** 主导，研究方向和总体系统架构由 **Malin Wang** 提出。
+核心算法设计、实现和实验验证由 **Zikun Zhuang** 主导，研究方向和总体系统架构由 **Malin Wang** 提出。
 
 ### 核心贡献者
 
@@ -292,6 +299,10 @@ Perceptive SONIC 由 **Zikun Zhuang** 以个人名义发布。核心算法设计
   - 提出最初的研究课题和总体研究方向。
   - 设计高层系统架构。
   - 提供研究监督和技术指导。
+
+## 论文
+
+论文正在 arXiv 审核，预印本公开后将在此补上链接。 引用信息见 [CITATION.cff](CITATION.cff)。
 
 ## 致谢
 

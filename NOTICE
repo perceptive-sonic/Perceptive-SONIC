@@ -112,11 +112,10 @@ distributed under the MIT License, and from Isaac Lab (section 1).
 source/unitree_rl_lab/unitree_rl_lab/assets/robots/sonic_g1_nodex.urdf is taken
 from GRAIL (https://github.com/NVlabs/GRAIL).
 
-GRAIL is distributed under the NVIDIA License (SPDX-License-Identifier:
-NOASSERTION), which includes non-commercial use restrictions. The upstream
-LICENSE file carries the exact terms. This asset is redistributed here as a
-third-party component and is not covered by the Apache License 2.0 that applies
-to the original Perceptive SONIC implementation.
+This URDF is distributed under the NVIDIA License for GRAIL, which limits use
+to non-commercial research or evaluation. The full license is included at
+source/unitree_rl_lab/unitree_rl_lab/assets/robots/LICENSE.GRAIL.
+The original Perceptive SONIC implementation is licensed under Apache 2.0.
 
 
 ================================================================================
