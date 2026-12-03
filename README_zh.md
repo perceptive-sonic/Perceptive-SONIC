@@ -3,7 +3,7 @@
 [![Isaac Lab v2.3.2](https://img.shields.io/badge/Isaac%20Lab-v2.3.2-76B900?style=flat-square)](https://github.com/isaac-sim/IsaacLab/tree/v2.3.2)
 [![Isaac Sim 5.1](https://img.shields.io/badge/Isaac%20Sim-5.1-2E7D32?style=flat-square)](https://docs.nvidia.com/isaacsim/5.1.0/)
 [![Code license Apache 2.0](https://img.shields.io/badge/Code%20license-Apache%202.0-2563EB?style=flat-square)](LICENSE)
-[![Models on Hugging Face](https://img.shields.io/badge/Models-Hugging%20Face-F9AB00?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/kkZhuang/Perceptive-SONIC)
+[![Models on Hugging Face](https://img.shields.io/badge/Models-Hugging%20Face-F9AB00?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/perceptive-sonic/Perceptive-SONIC-Models)
 
 [项目网站](https://perceptive-sonic.github.io/) · [论文](#论文) · [模型](#下载发布模型) · [数据指南](docs/DATABASE.md)
 
@@ -11,7 +11,26 @@
 
 Perceptive SONIC 在冻结的 SONIC 全身动作跟踪器上叠加关节动作残差，让机器人能够应对复杂地形。Teacher policy 读取局部高程图，并分别从左右脚的位置查询地形；Depth Student policy 则通过在线 DAgger，从深度图学习 Teacher policy 的残差动作均值和空间特征。输入的运动参考不需要随地形修改。
 
-仓库包含 Teacher policy 和 Depth Student policy 的训练、播放和录制脚本、机载部署程序，以及训练和测试动作的固定清单。按下方步骤下载模型到默认路径。[Hugging Face 模型仓库](https://huggingface.co/kkZhuang/Perceptive-SONIC)
+仓库包含 Teacher policy 和 Depth Student policy 的训练、播放和录制脚本、机载部署程序，以及训练和测试动作的固定清单。按下方步骤下载模型到默认路径。[Hugging Face 模型仓库](https://huggingface.co/perceptive-sonic/Perceptive-SONIC-Models)
+
+## 克隆源码
+
+部署代码位于 `deploy/` 子模块。首次克隆时同时检出主仓库和固定版本的部署代码。
+
+```bash
+git clone --recurse-submodules https://github.com/perceptive-sonic/Perceptive-SONIC.git
+cd Perceptive-SONIC
+```
+
+已克隆主仓库的用户请先更新主仓库，再在仓库根目录初始化子模块。
+
+```bash
+git submodule update --init --recursive
+```
+
+如果 GitHub 要求验证身份，请使用对两个仓库都有访问权限的账号。
+
+从旧版本迁移时，如果 `deploy/` 中保留的本地文件导致子模块无法初始化，请先移出这些文件，初始化后再放回原路径。
 
 ## 下载发布模型
 
@@ -19,10 +38,10 @@ Perceptive SONIC 在冻结的 SONIC 全身动作跟踪器上叠加关节动作�
 
 ```bash
 python -m pip install -U huggingface_hub
-hf download kkZhuang/Perceptive-SONIC \
+hf download perceptive-sonic/Perceptive-SONIC-Models \
   policy/teacher/privilege_teacher.pt policy/student/depth_student.pt \
   deploy/policy/depth_student.onnx deploy/policy/depth_student.onnx.data \
-  --revision 04aa79876c37288bb4fbf3faa6669241e64998ca --local-dir .
+  --revision main --local-dir .
 (cd policy && sha256sum -c SHA256SUMS)
 (cd deploy/policy && sha256sum -c SHA256SUMS)
 ```
@@ -251,7 +270,12 @@ python scripts/perceptive_sonic/record_videos.py --policy student --motion-sourc
 
 ## 机载部署
 
-`deploy/` 可独立复制和编译。将 Student ONNX 和外部权重下载到 `deploy/policy/`，准备好 CSV 参考动作，并在目标机器安装平台依赖。使用 Planner 模式还需单独下载 Planner 模型。[部署说明](deploy/README_zh.md) · [键盘](deploy/docs/keyboard_zh.md) · [宇树遥控器](deploy/docs/gamepad_zh.md) · [PICO/VR](deploy/docs/vr_zh.md)
+`deploy/` 对应独立的 Perceptive SONIC Deploy 仓库。只需机载部署时，可以在目标机上单独克隆该仓库。在部署仓库根目录按指南将 Student ONNX 和外部权重下载到 `policy/`，准备 CSV 参考动作，并安装平台依赖。使用 Planner 模式还需单独下载 Planner 模型。[部署说明](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/README_zh.md) · [键盘](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/docs/keyboard_zh.md) · [宇树遥控器](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/docs/gamepad_zh.md) · [PICO/VR](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/docs/vr_zh.md)
+
+```bash
+git clone https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy.git
+cd Perceptive-SONIC-Deploy
+```
 
 ## 仓库结构
 
@@ -265,7 +289,7 @@ python scripts/perceptive_sonic/record_videos.py --policy student --motion-sourc
 | scripts/perceptive_sonic/retarget_amass.py | AMASS SMPL-X 到 G1 的重定向 |
 | scripts/data/ 和 configs/database/ | 数据库组装和动作清单 |
 | data/example_motions/ | PICO 采集数据及对应的 G1 和 SMPL 动作 |
-| deploy/ | 独立 G1 部署目录及 ONNX 模型和外部权重的下载说明 |
+| deploy/ | G1 部署子模块及 ONNX 模型和外部权重的下载说明 |
 
 ## 许可证
 
@@ -274,7 +298,7 @@ python scripts/perceptive_sonic/record_videos.py --policy student --motion-sourc
 - Perceptive SONIC 原创实现（任务、训练与播放脚本、测试）：[Apache 2.0](LICENSE)
 - `source/unitree_rl_lab/`：按其上游 `pyproject.toml` 声明为 Apache 2.0，构建于 BSD 3-Clause 许可的 [Isaac Lab](https://github.com/isaac-sim/IsaacLab) 之上
 - `rsl_rl/`：BSD 3-Clause（ETH Zurich、NVIDIA），见 [`rsl_rl/LICENSE`](rsl_rl/LICENSE)
-- `deploy/`：源码 Apache 2.0，模型权重 NVIDIA Open Model License，见 [`deploy/LICENSE`](deploy/LICENSE)
+- `deploy/`：源码 Apache 2.0，模型权重 NVIDIA Open Model License，见 [`deploy/LICENSE`](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/LICENSE)
 - `source/unitree_rl_lab/unitree_rl_lab/retarget/`：MIT（ScaleRetarget、GMR）与 BSD 3-Clause 的 Unitree 资产，见 [THIRD_PARTY_NOTICES.md](source/unitree_rl_lab/unitree_rl_lab/retarget/THIRD_PARTY_NOTICES.md)
 - `source/unitree_rl_lab/unitree_rl_lab/assets/robots/sonic_g1_nodex.urdf`：机器人描述文件取自 [GRAIL](https://github.com/NVlabs/GRAIL)，按 [GRAIL 的 NVIDIA License](source/unitree_rl_lab/unitree_rl_lab/assets/robots/LICENSE.GRAIL) 分发（含非商用限制）
 

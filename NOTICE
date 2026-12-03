@@ -91,8 +91,9 @@ described in section 4.
 4. GEAR-SONIC deployment code and model weights
 ================================================================================
 
-deploy/ is derived from GEAR-SONIC in NVlabs/GR00T-WholeBodyControl
-(https://github.com/NVlabs/GR00T-WholeBodyControl).
+The deploy/ submodule points to perceptive-sonic/Perceptive-SONIC-Deploy
+(https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy). Its source is
+derived from GEAR-SONIC (https://github.com/NVlabs/GR00T-WholeBodyControl).
 
 Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 

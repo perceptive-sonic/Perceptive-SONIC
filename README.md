@@ -3,7 +3,7 @@
 [![Isaac Lab v2.3.2](https://img.shields.io/badge/Isaac%20Lab-v2.3.2-76B900?style=flat-square)](https://github.com/isaac-sim/IsaacLab/tree/v2.3.2)
 [![Isaac Sim 5.1](https://img.shields.io/badge/Isaac%20Sim-5.1-2E7D32?style=flat-square)](https://docs.nvidia.com/isaacsim/5.1.0/)
 [![Code license Apache 2.0](https://img.shields.io/badge/Code%20license-Apache%202.0-2563EB?style=flat-square)](LICENSE)
-[![Models on Hugging Face](https://img.shields.io/badge/Models-Hugging%20Face-F9AB00?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/kkZhuang/Perceptive-SONIC)
+[![Models on Hugging Face](https://img.shields.io/badge/Models-Hugging%20Face-F9AB00?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/perceptive-sonic/Perceptive-SONIC-Models)
 
 [Project website](https://perceptive-sonic.github.io/) · [Paper](#paper) · [Models](#download-released-models) · [Data guide](docs/DATABASE.md)
 
@@ -11,7 +11,26 @@
 
 Perceptive SONIC adapts a frozen whole-body SONIC motion tracker to uneven terrain with a joint-action residual. The privileged Teacher policy reads a local height scan and queries terrain from the perspective of each foot. The Depth Student policy learns the Teacher policy's residual-action mean and spatial tokens through online DAgger. The motion reference remains independent of the terrain.
 
-This repository contains Teacher and Depth Student training tasks, checkpoint playback, video recording, and a motion list for the database. Download the released models into their default paths using the instructions below. [Hugging Face model repository](https://huggingface.co/kkZhuang/Perceptive-SONIC)
+This repository contains Teacher and Depth Student training tasks, checkpoint playback, video recording, and a motion list for the database. Download the released models into their default paths using the instructions below. [Hugging Face model repository](https://huggingface.co/perceptive-sonic/Perceptive-SONIC-Models)
+
+## Clone the repository
+
+The `deploy/` submodule contains the G1 deployment code. Clone the repository with its pinned deployment revision.
+
+```bash
+git clone --recurse-submodules https://github.com/perceptive-sonic/Perceptive-SONIC.git
+cd Perceptive-SONIC
+```
+
+For an existing checkout, update the main repository and then initialize the submodule from its root.
+
+```bash
+git submodule update --init --recursive
+```
+
+If GitHub requests authentication, use an account with access to both repositories.
+
+When migrating an older checkout with local files under `deploy/`, move those files aside if they block submodule initialization. Restore them to their original paths after initialization.
 
 ## Download released models
 
@@ -19,10 +38,10 @@ Run from this repository's root.
 
 ```bash
 python -m pip install -U huggingface_hub
-hf download kkZhuang/Perceptive-SONIC \
+hf download perceptive-sonic/Perceptive-SONIC-Models \
   policy/teacher/privilege_teacher.pt policy/student/depth_student.pt \
   deploy/policy/depth_student.onnx deploy/policy/depth_student.onnx.data \
-  --revision 04aa79876c37288bb4fbf3faa6669241e64998ca --local-dir .
+  --revision main --local-dir .
 (cd policy && sha256sum -c SHA256SUMS)
 (cd deploy/policy && sha256sum -c SHA256SUMS)
 ```
@@ -253,9 +272,14 @@ Videos and run metadata are saved under `policy/teacher/videos/` or `policy/stud
 
 ## Onboard deployment
 
-The G1 deployment directory can be copied out and built independently. Download the Student ONNX and external weights into `deploy/policy/`, add converted CSV reference motions, and install the platform dependencies on the target machine. [Deployment guide](deploy/README.md)
+The `deploy/` submodule points to the standalone Perceptive SONIC Deploy repository. For onboard deployment, you can also clone that repository directly on the target machine. From the deployment repository root, follow its guide to download the Student ONNX and external weights into `policy/`, prepare CSV reference motions, and install the platform dependencies. [Deployment guide](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/README.md)
 
-Operation guides: [keyboard](deploy/docs/keyboard.md), [Unitree remote](deploy/docs/gamepad.md), and [PICO/VR](deploy/docs/vr.md). Planner modes in the keyboard and remote guides require a separate planner model.
+```bash
+git clone https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy.git
+cd Perceptive-SONIC-Deploy
+```
+
+Operation guides: [keyboard](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/docs/keyboard.md), [Unitree remote](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/docs/gamepad.md), and [PICO/VR](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/docs/vr.md). Planner modes in the keyboard and remote guides require a separate planner model.
 
 ## Repository layout
 
@@ -269,7 +293,7 @@ Operation guides: [keyboard](deploy/docs/keyboard.md), [Unitree remote](deploy/d
 | `scripts/perceptive_sonic/retarget_amass.py` | AMASS SMPL-X to G1 retargeting without a ScaleBFM checkout |
 | `scripts/data/` and `configs/database/` | Motion database assembly and frozen membership |
 | `data/example_motions/` | PICO capture and paired G1 and SMPL motions for recording |
-| `deploy/` | Standalone G1 deployment and download instructions for the ONNX model and external weights |
+| `deploy/` | G1 deployment submodule and download instructions for the ONNX model and external weights |
 
 ## License
 
@@ -278,7 +302,7 @@ This repository is multi-licensed; see [NOTICE](NOTICE) for the complete attribu
 - Original Perceptive SONIC implementation (tasks, training and playback scripts, and tests): [Apache 2.0](LICENSE)
 - `source/unitree_rl_lab/`: Apache 2.0 as declared by its upstream `pyproject.toml`, built on the BSD 3-Clause licensed [Isaac Lab](https://github.com/isaac-sim/IsaacLab)
 - `rsl_rl/`: BSD 3-Clause (ETH Zurich, NVIDIA); see [`rsl_rl/LICENSE`](rsl_rl/LICENSE)
-- `deploy/`: Apache 2.0 for source code and the NVIDIA Open Model License for model weights; see [`deploy/LICENSE`](deploy/LICENSE)
+- `deploy/`: Apache 2.0 for source code and the NVIDIA Open Model License for model weights; see [`deploy/LICENSE`](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/LICENSE)
 - `source/unitree_rl_lab/unitree_rl_lab/retarget/`: MIT (ScaleRetarget, GMR) and BSD 3-Clause Unitree assets; see [THIRD_PARTY_NOTICES.md](source/unitree_rl_lab/unitree_rl_lab/retarget/THIRD_PARTY_NOTICES.md)
 - `source/unitree_rl_lab/unitree_rl_lab/assets/robots/sonic_g1_nodex.urdf`: robot description taken from [GRAIL](https://github.com/NVlabs/GRAIL), distributed under the NVIDIA License (includes non-commercial use restrictions); see the [bundled GRAIL license](source/unitree_rl_lab/unitree_rl_lab/assets/robots/LICENSE.GRAIL)
 
