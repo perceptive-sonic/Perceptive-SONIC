@@ -5,7 +5,7 @@
 [![Code license Apache 2.0](https://img.shields.io/badge/Code%20license-Apache%202.0-2563EB?style=flat-square)](LICENSE)
 [![Models on Hugging Face](https://img.shields.io/badge/Models-Hugging%20Face-F9AB00?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/perceptive-sonic/Perceptive-SONIC-Models)
 
-[项目网站](https://perceptive-sonic.github.io/) · [论文](#论文) · [模型](#下载发布模型) · [数据指南](docs/DATABASE.md)
+[项目网站](https://perceptive-sonic.github.io/) · [论文](https://arxiv.org/abs/2611.35752) · [模型](#下载发布模型) · [数据指南](docs/DATABASE.md)
 
 [English](README.md) | [简体中文](README_zh.md)
 
@@ -324,9 +324,6 @@ cd Perceptive-SONIC-Deploy
   - 设计高层系统架构。
   - 提供研究监督和技术指导。
 
-## 论文
-
-论文正在 arXiv 审核，预印本公开后将在此补上链接。 引用信息见 [CITATION.cff](CITATION.cff)。
 
 ## 致谢
 

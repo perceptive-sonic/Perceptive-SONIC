@@ -5,7 +5,7 @@
 [![Code license Apache 2.0](https://img.shields.io/badge/Code%20license-Apache%202.0-2563EB?style=flat-square)](LICENSE)
 [![Models on Hugging Face](https://img.shields.io/badge/Models-Hugging%20Face-F9AB00?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/perceptive-sonic/Perceptive-SONIC-Models)
 
-[Project website](https://perceptive-sonic.github.io/) · [Paper](#paper) · [Models](#download-released-models) · [Data guide](docs/DATABASE.md)
+[Project website](https://perceptive-sonic.github.io/) · [Paper](https://arxiv.org/abs/2611.35752) · [Models](#download-released-models) · [Data guide](docs/DATABASE.md)
 
 [English](README.md) | [简体中文](README_zh.md)
 
@@ -327,10 +327,6 @@ External models and datasets follow their own terms; see [Database preparation](
   - Proposed the original research topic and overall research direction.
   - Designed the high-level system architecture.
   - Provided research supervision and technical guidance.
-
-## Paper
-
-The paper is under review at arXiv. The arXiv link will be added when the preprint is public. See [CITATION.cff](CITATION.cff) for citation metadata.
 
 ## Acknowledgments
 
