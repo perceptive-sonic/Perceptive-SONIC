@@ -15,17 +15,17 @@ Perceptive SONIC 在冻结的 SONIC 全身动作跟踪器上叠加关节动作�
 
 ## 克隆源码
 
-部署代码位于 `deploy/` 子模块。首次克隆时同时检出主仓库和固定版本的部署代码。
+部署代码位于 `deploy/` 子模块，按以下命令克隆会检出部署仓库的 `main` 分支最新版本。
 
 ```bash
-git clone --recurse-submodules https://github.com/perceptive-sonic/Perceptive-SONIC.git
+git clone --recurse-submodules --remote-submodules https://github.com/perceptive-sonic/Perceptive-SONIC.git
 cd Perceptive-SONIC
 ```
 
-已克隆主仓库的用户请先更新主仓库，再在仓库根目录初始化子模块。
+已克隆的用户请先更新主仓库，再在仓库根目录运行以下命令，将部署子模块更新到 `main` 的最新版本。
 
 ```bash
-git submodule update --init --recursive
+git submodule update --init --remote --recursive -- deploy
 ```
 
 如果 GitHub 要求验证身份，请使用对两个仓库都有访问权限的账号。
@@ -270,10 +270,10 @@ python scripts/perceptive_sonic/record_videos.py --policy student --motion-sourc
 
 ## 机载部署
 
-`deploy/` 对应独立的 Perceptive SONIC Deploy 仓库。只需机载部署时，可以在目标机上单独克隆该仓库。在部署仓库根目录按指南将 Student ONNX 和外部权重下载到 `policy/`，准备 CSV 参考动作，并安装平台依赖。使用 Planner 模式还需单独下载 Planner 模型。[部署说明](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/README_zh.md) · [键盘](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/docs/keyboard_zh.md) · [宇树遥控器](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/docs/gamepad_zh.md) · [PICO/VR](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/docs/vr_zh.md)
+`deploy/` 对应独立的 Perceptive SONIC Deploy 仓库。只需机载部署时，可以在目标机上单独克隆该仓库。在部署仓库根目录按指南将 Student ONNX 和外部权重下载到 `policy/`，并安装平台依赖。启动示例可直接使用仓库自带的 PICO CSV。使用 Planner 模式还需单独下载 Planner 模型。[部署说明](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/main/README_zh.md) · [键盘](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/main/docs/keyboard_zh.md) · [宇树遥控器](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/main/docs/gamepad_zh.md) · [PICO/VR](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/main/docs/vr_zh.md)
 
 ```bash
-git clone https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy.git
+git clone --branch main https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy.git
 cd Perceptive-SONIC-Deploy
 ```
 
@@ -298,7 +298,7 @@ cd Perceptive-SONIC-Deploy
 - Perceptive SONIC 原创实现（任务、训练与播放脚本、测试）：[Apache 2.0](LICENSE)
 - `source/unitree_rl_lab/`：按其上游 `pyproject.toml` 声明为 Apache 2.0，构建于 BSD 3-Clause 许可的 [Isaac Lab](https://github.com/isaac-sim/IsaacLab) 之上
 - `rsl_rl/`：BSD 3-Clause（ETH Zurich、NVIDIA），见 [`rsl_rl/LICENSE`](rsl_rl/LICENSE)
-- `deploy/`：源码 Apache 2.0，模型权重 NVIDIA Open Model License，见 [`deploy/LICENSE`](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/LICENSE)
+- `deploy/`：源码 Apache 2.0，模型权重 NVIDIA Open Model License，见 [`deploy/LICENSE`](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/main/LICENSE)
 - `source/unitree_rl_lab/unitree_rl_lab/retarget/`：MIT（ScaleRetarget、GMR）与 BSD 3-Clause 的 Unitree 资产，见 [THIRD_PARTY_NOTICES.md](source/unitree_rl_lab/unitree_rl_lab/retarget/THIRD_PARTY_NOTICES.md)
 - `source/unitree_rl_lab/unitree_rl_lab/assets/robots/sonic_g1_nodex.urdf`：机器人描述文件取自 [GRAIL](https://github.com/NVlabs/GRAIL)，按 [GRAIL 的 NVIDIA License](source/unitree_rl_lab/unitree_rl_lab/assets/robots/LICENSE.GRAIL) 分发（含非商用限制）
 

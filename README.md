@@ -15,17 +15,17 @@ This repository contains Teacher and Depth Student training tasks, checkpoint pl
 
 ## Clone the repository
 
-The `deploy/` submodule contains the G1 deployment code. Clone the repository with its pinned deployment revision.
+The `deploy/` submodule contains the G1 deployment code. The command below checks out the latest revision of its `main` branch.
 
 ```bash
-git clone --recurse-submodules https://github.com/perceptive-sonic/Perceptive-SONIC.git
+git clone --recurse-submodules --remote-submodules https://github.com/perceptive-sonic/Perceptive-SONIC.git
 cd Perceptive-SONIC
 ```
 
-For an existing checkout, update the main repository and then initialize the submodule from its root.
+For an existing checkout, update the main repository and run the following command from its root to bring the deployment submodule up to date with `main`.
 
 ```bash
-git submodule update --init --recursive
+git submodule update --init --remote --recursive -- deploy
 ```
 
 If GitHub requests authentication, use an account with access to both repositories.
@@ -272,14 +272,14 @@ Videos and run metadata are saved under `policy/teacher/videos/` or `policy/stud
 
 ## Onboard deployment
 
-The `deploy/` submodule points to the standalone Perceptive SONIC Deploy repository. For onboard deployment, you can also clone that repository directly on the target machine. From the deployment repository root, follow its guide to download the Student ONNX and external weights into `policy/`, prepare CSV reference motions, and install the platform dependencies. [Deployment guide](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/README.md)
+The `deploy/` submodule points to the standalone Perceptive SONIC Deploy repository. For onboard deployment, you can also clone that repository directly on the target machine. From the deployment repository root, follow its guide to download the Student ONNX and external weights into `policy/`, and install the platform dependencies. The launch examples use the bundled PICO CSV. [Deployment guide](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/main/README.md)
 
 ```bash
-git clone https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy.git
+git clone --branch main https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy.git
 cd Perceptive-SONIC-Deploy
 ```
 
-Operation guides: [keyboard](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/docs/keyboard.md), [Unitree remote](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/docs/gamepad.md), and [PICO/VR](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/docs/vr.md). Planner modes in the keyboard and remote guides require a separate planner model.
+Operation guides: [keyboard](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/main/docs/keyboard.md), [Unitree remote](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/main/docs/gamepad.md), and [PICO/VR](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/main/docs/vr.md). Planner modes in the keyboard and remote guides require a separate planner model.
 
 ## Repository layout
 
@@ -302,7 +302,7 @@ This repository is multi-licensed; see [NOTICE](NOTICE) for the complete attribu
 - Original Perceptive SONIC implementation (tasks, training and playback scripts, and tests): [Apache 2.0](LICENSE)
 - `source/unitree_rl_lab/`: Apache 2.0 as declared by its upstream `pyproject.toml`, built on the BSD 3-Clause licensed [Isaac Lab](https://github.com/isaac-sim/IsaacLab)
 - `rsl_rl/`: BSD 3-Clause (ETH Zurich, NVIDIA); see [`rsl_rl/LICENSE`](rsl_rl/LICENSE)
-- `deploy/`: Apache 2.0 for source code and the NVIDIA Open Model License for model weights; see [`deploy/LICENSE`](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/02a74b6abf1e7ccddc6af59f2be639a7ddc8e0b1/LICENSE)
+- `deploy/`: Apache 2.0 for source code and the NVIDIA Open Model License for model weights; see [`deploy/LICENSE`](https://github.com/perceptive-sonic/Perceptive-SONIC-Deploy/blob/main/LICENSE)
 - `source/unitree_rl_lab/unitree_rl_lab/retarget/`: MIT (ScaleRetarget, GMR) and BSD 3-Clause Unitree assets; see [THIRD_PARTY_NOTICES.md](source/unitree_rl_lab/unitree_rl_lab/retarget/THIRD_PARTY_NOTICES.md)
 - `source/unitree_rl_lab/unitree_rl_lab/assets/robots/sonic_g1_nodex.urdf`: robot description taken from [GRAIL](https://github.com/NVlabs/GRAIL), distributed under the NVIDIA License (includes non-commercial use restrictions); see the [bundled GRAIL license](source/unitree_rl_lab/unitree_rl_lab/assets/robots/LICENSE.GRAIL)
 
